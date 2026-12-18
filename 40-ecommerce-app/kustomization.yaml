@@ -1,0 +1,80 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: ecommerce-app
+
+commonAnnotations:
+  argocd.argoproj.io/sync-wave: "4"
+
+resources:
+  - flagd.yaml
+  # Shop services
+  - ad.yaml
+  - cart.yaml
+  - checkout.yaml
+  - currency.yaml
+  - email.yaml
+  - payment.yaml
+  - product-catalog.yaml
+  - quote.yaml
+  - recommendation.yaml
+  - shipping.yaml
+  - accounting.yaml
+  - fraud-detection.yaml
+  - image-provider.yaml
+  - frontend.yaml
+  - frontend-proxy.yaml
+  - telemetry-docs.yaml
+  - load-generator.yaml
+  # Public URL: https://shop.lumeaa.online
+  - ingress-shop.yaml
+
+configMapGenerator:
+  - name: app-env
+    envs:
+      - config/app.env
+  - name: product-catalog-otel-config
+    files:
+      - config/otel-config.yml
+  - name: flagd-default-flags
+    files:
+      - config/demo.flagd.json
+
+# Image tags - updated automatically by the ecommerce-final-project pipeline
+images:
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/accounting
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/ad
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/cart
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/checkout
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/currency
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/email
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/flagd-ui
+    newTag: "2"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/fraud-detection
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/frontend
+    newTag: "1"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/frontend-proxy
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/image-provider
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/load-generator
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/payment
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/product-catalog
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/quote
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/recommendation
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/shipping
+    newTag: "latest"
+  - name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/telemetry-docs
+    newTag: "latest"
