@@ -12,7 +12,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/POD5-DevOps-Team-DGWIT/Ecommerce-Project-K8s-file-DGWI.git
+    repoURL: https://github.com/eemmanuel-stack/Ecommerce-K8s-pk.git
     targetRevision: main
     path: 00-base
   destination:
