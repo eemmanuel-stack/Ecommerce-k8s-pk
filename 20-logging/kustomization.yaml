@@ -7,14 +7,14 @@ commonAnnotations:
   argocd.argoproj.io/sync-wave: "2"
 
 resources:
-  - opensearch.yaml
-  - opensearch-dashboards.yaml
-  - ingress-logs.yaml # https://logs.pod5ecomm.store (basic auth)
+- opensearch.yaml
+- opensearch-dashboards.yaml
+- ingress-logs.yaml # https://logs.lumeaa.online (basic auth)
 
-# Secret "basic-auth" (for logs.pod5ecomm.store) is NOT stored in Git -
+# Secret "basic-auth" (for logs.lumeaa.online) is NOT stored in Git -
 # create it with create-secrets.sh.
 
 # Image tags - updated automatically by the ecommerce-final-project pipeline
 images:
-  - name: 916657620282.dkr.ecr.eu-west-2.amazonaws.com/ecomerce/opensearch
-    newTag: "latest"
+- name: 916657620282.dkr.ecr.eu-west-2.amazonaws.com/ecomerce/opensearch
+  newTag: "latest"

@@ -15,10 +15,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - jaeger.pod5ecomm.store
+        - jaeger.lumeaa.online
       secretName: jaeger-tls
   rules:
-    - host: jaeger.pod5ecomm.store
+    - host: jaeger.lumeaa.online
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -32,7 +32,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: jaeger.pod5ecomm.store
+    - host: jaeger.lumeaa.online
       http:
         paths:
           - path: /

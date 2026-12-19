@@ -1,4 +1,4 @@
-# https://prometheus.pod5ecomm.store -> prometheus (protected by NGINX basic auth, Secret "basic-auth")
+# https://prometheus.lumeaa.online -> prometheus (protected by NGINX basic auth, Secret "basic-auth")
 #
 # F5 NGINX mergeable Ingresses:
 #   master = host + TLS certificate (issuer letsencrypt-prod-mergeable)
@@ -21,11 +21,11 @@ metadata:
 spec:
   ingressClassName: nginx
   tls:
-    - hosts:
-        - prometheus.pod5ecomm.store
-      secretName: prometheus-tls
+  - hosts:
+    - prometheus.lumeaa.online
+    secretName: prometheus-tls
   rules:
-    - host: prometheus.pod5ecomm.store
+  - host: prometheus.lumeaa.online
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -39,13 +39,13 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: prometheus.pod5ecomm.store
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: prometheus
-                port:
-                  name: http
+  - host: prometheus.lumeaa.online
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: prometheus
+            port:
+              name: http

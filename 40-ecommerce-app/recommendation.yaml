@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: recommendation
-          image: 916657620282.dkr.ecr.eu-west-2.amazonaws.com/ecomerce/recommendation:latest
+          image: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/recommendation:2
           ports:
             - name: grpc
               containerPort: 9001

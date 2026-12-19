@@ -1,4 +1,4 @@
-# https://shop.pod5ecomm.store -> frontend-proxy (Envoy)
+# https://shop.lumeaa.online -> frontend-proxy (Envoy)
 # Envoy then routes /, /feature (flag UI), /loadgen/ (Locust), /images/,
 # /otlp-http/ (browser telemetry) to the right service.
 apiVersion: networking.k8s.io/v1
@@ -18,17 +18,17 @@ metadata:
 spec:
   ingressClassName: nginx
   tls:
-    - hosts:
-        - shop.pod5ecomm.store
-      secretName: shop-tls
+  - hosts:
+    - https://shop.lumeaa.online
+    secretName: shop-tls
   rules:
-    - host: shop.pod5ecomm.store
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: frontend-proxy
-                port:
-                  name: http
+  - host: https://shop.lumeaa.online
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-proxy
+            port:
+              name: http

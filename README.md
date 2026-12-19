@@ -22,11 +22,11 @@ Argo CD with Kustomize.
 
 | URL | Service | Login |
 |---|---|---|
-| https://shop.pod5ecomm.store | Shop (flags at `/feature`, Locust at `/loadgen/`, AI chat at `/chatbot/`) | public |
-| https://grafana.pod5ecomm.store | Grafana | Grafana admin (`grafana-admin` Secret) |
-| https://jaeger.pod5ecomm.store | Jaeger | basic auth |
-| https://prometheus.pod5ecomm.store | Prometheus | basic auth |
-| https://logs.pod5ecomm.store | OpenSearch Dashboards | basic auth |
+| https://shop.lumeaa.online | Shop (flags at `/feature`, Locust at `/loadgen/`, AI chat at `/chatbot/`) | public |
+| https://grafana.lumeaa.online | Grafana | Grafana admin (`grafana-admin` Secret) |
+| https://jaeger.lumeaa.online | Jaeger | basic auth |
+| https://prometheus.lumeaa.online | Prometheus | basic auth |
+| https://logs.lumeaa.online | OpenSearch Dashboards | basic auth |
 
 ## Prerequisites (EKS Terraform project)
 
