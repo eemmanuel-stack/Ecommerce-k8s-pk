@@ -16,5 +16,5 @@ resources:
 
 # Image tags - updated automatically by the ecommerce-final-project pipeline
 images:
-- name: 916657620282.dkr.ecr.eu-west-2.amazonaws.com/ecomerce/opensearch
+- name: 083127296656.dkr.ecr.us-east-1.amazonaws.com/ecomerce/opensearch
   newTag: "latest"
