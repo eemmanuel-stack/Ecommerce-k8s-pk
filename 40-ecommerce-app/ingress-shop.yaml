@@ -19,10 +19,10 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-    - https://shop.lumeaa.online
+    - shop.lumeaa.online
     secretName: shop-tls
   rules:
-  - host: https://shop.lumeaa.online
+  - host: shop.lumeaa.online
     http:
       paths:
       - path: /
